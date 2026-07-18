@@ -8,6 +8,14 @@ The application provides a simple interface for entering an appointment ID, runn
 
 > **Security model:** The browser never receives the DBKK API client ID or bearer token. The server reads them from its runtime secret store and makes the upstream request on behalf of the UI.
 
+## Required Developer Reference
+
+Before changing the appointment integration, developers **must read** [`docs/AppointmentProfileApiForNotisBantahan.md`](docs/AppointmentProfileApiForNotisBantahan.md). It is the integration guide for the canonical `/profile` API, the backward-compatible `/pids` API, authentication headers, response fields, error payloads, and the Notis Bantahan mapping flow.
+
+The current tester calls `/pids`; the supplied guide confirms that this endpoint returns `pids` and a `booking` object carrying the same complete profile payload as `/profile`. Any change to the endpoint, response mapping, or Notis Bantahan integration must be checked against that guide first.
+
+The guide's response example has been **sanitized for public release**. Developers must use it for the API contract only and must not add live appointment payloads, personal identifiers, or credentials to the repository.
+
 ## API Endpoint
 
 The app calls the following upstream endpoint through its backend proxy:
@@ -92,6 +100,7 @@ server/appointmentApi.ts        # Secure upstream API adapter
 server/routers.ts               # tRPC procedure exposed to the frontend
 server/appointmentApi.test.ts   # Unit tests for validation and proxy behavior
 server/appointmentApi.credentials.test.ts # Live upstream credential test
+docs/AppointmentProfileApiForNotisBantahan.md # Required API-contract guide for developers
 ```
 
 ## Security Notes
