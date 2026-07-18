@@ -9,8 +9,8 @@
 - [x] Add automated tests for success, upstream error, and validation paths
 - [x] Test VL-144 and FL-9 end to end and record the outcomes
 - [x] Verify the responsive interface and save a corrected checkpoint
-- [ ] Create a public EARTH-Info GitHub repository for this project
-- [ ] Commit the complete project and push it to the new repository
-- [ ] Verify the public remote repository and provide its URL
+- [x] Create a public EARTH-Info GitHub repository for this project
+- [x] Commit the complete project and push it to the new repository
+- [x] Verify the public remote repository and provide its URL
 - [x] Write a complete README with the API endpoint URL and secure setup instructions
-- [ ] Scan the public release contents to confirm client credentials and tokens are excluded
+- [x] Scan the public release contents to confirm client credentials and tokens are excluded
